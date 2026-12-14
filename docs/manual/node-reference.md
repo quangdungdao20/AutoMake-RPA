@@ -33,6 +33,12 @@ Danh sách các node có sẵn trong Workflow Designer của AutoMake.
 | While | Lặp mà điều kiện đúng |
 | Delay | Tạm dừng thực thi |
 
+## Database Query: PostgreSQL
+
+Chọn `Database Query` → provider `PostgreSQL`. Nhập `connectionString=Host=localhost;Port=5432` (hoặc chỉ `localhost`), `databaseName=MyDatabase`, `userName=postgres` và mật khẩu ở ô Password; mật khẩu được lưu trong Windows Credential Manager thay vì file Job. Khi máy chủ yêu cầu TLS, thêm `SSL Mode=Require` hoặc chế độ xác minh chứng chỉ phù hợp vào chuỗi kết nối.
+
+Ví dụ `tableName=users` và `sqlCommand=SELECT id, name FROM {{table}}` sẽ đưa kết quả vào biến `dbResult` hoặc bảng dữ liệu theo `resultMode`. Dùng nút `Test Query` để xem tối đa 20 dòng trước khi chạy Job. Không đưa mật khẩu vào `connectionString` trong Job.
+
 ## Variable Nodes
 
 | Node | Mô tả |

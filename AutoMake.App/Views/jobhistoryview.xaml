@@ -1,0 +1,294 @@
+<UserControl x:Class="AutoMake.App.Views.JobHistoryView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:md="http://materialdesigninxaml.net/winfx/xaml/themes" xmlns:conv="clr-namespace:AutoMake.App.Converters" xmlns:services="clr-namespace:AutoMake.App.Services" services:LocalizationBehavior.Enabled="True" Background="{DynamicResource WindowBackgroundBrush}" xmlns:views="clr-namespace:AutoMake.App.Views">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <conv:JobStatusToColorConverter x:Key="StatusToColor" />
+      <conv:NullToVisibilityConverter x:Key="NullToVis" />
+      <conv:BoolToVisibilityConverter x:Key="BoolToVis" />
+      <conv:BoolToVisibilityConverter x:Key="InvBoolToVis" Invert="True" />
+      <conv:JobStatusToTextConverter x:Key="StatusToText" />
+      <Style x:Key="ColHeader" TargetType="{x:Type DataGridColumnHeader}">
+        <Setter Property="Background" Value="{DynamicResource PanelBrush}" />
+        <Setter Property="Foreground" Value="#E2E8F0" />
+        <Setter Property="FontSize" Value="11" />
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="Padding" Value="6,0" />
+      </Style>
+      <Style x:Key="StepOk" TargetType="{x:Type TextBlock}">
+        <Setter Property="Foreground" Value="#4CAF50" />
+      </Style>
+      <Style x:Key="StepFail" TargetType="{x:Type TextBlock}">
+        <Setter Property="Foreground" Value="#F44336" />
+      </Style>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Margin="16">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <Grid Row="0" Margin="0,0,0,20">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="Auto" />
+      </Grid.ColumnDefinitions>
+      <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,16,0">
+        <TextBlock Text="Lịch sử chạy" Foreground="{DynamicResource PrimaryTextBrush}" FontSize="20" FontWeight="Bold" />
+        <TextBlock Text="Toàn bộ lịch sử các workflow đã thực thi" Foreground="{DynamicResource MutedTextBrush}" Margin="0,4,0,0" />
+      </StackPanel>
+      <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Right">
+        <Button Style="{StaticResource MaterialDesignOutlinedButton}" Foreground="#4CAF50" BorderBrush="#4CAF50" Padding="12,6" Margin="0,0,10,0" ToolTip="Xuất toàn bộ lịch sử chạy ra file Excel (.xlsx)" Command="{Binding ExportExcelCommand}">
+          <StackPanel Orientation="Horizontal">
+            <md:PackIcon Kind="FileExcel" Margin="0,0,6,0" />
+            <TextBlock Text="Xuất Excel" />
+          </StackPanel>
+        </Button>
+        <Button Style="{StaticResource MaterialDesignOutlinedButton}" Foreground="{DynamicResource MutedTextBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" Padding="12,6" Margin="0,0,10,0" ToolTip="Xóa dòng đã chọn" Command="{Binding DeleteSelectedCommand}">
+          <StackPanel Orientation="Horizontal">
+            <md:PackIcon Kind="DeleteOutline" Margin="0,0,6,0" />
+            <TextBlock Text="Xóa dòng" />
+          </StackPanel>
+        </Button>
+        <Button Style="{StaticResource MaterialDesignOutlinedButton}" Foreground="#F44336" BorderBrush="#F44336" Padding="12,6" Command="{Binding ClearHistoryCommand}">
+          <StackPanel Orientation="Horizontal">
+            <md:PackIcon Kind="DeleteSweepOutline" Margin="0,0,6,0" />
+            <TextBlock Text="Xóa tất cả" />
+          </StackPanel>
+        </Button>
+      </StackPanel>
+    </Grid>
+    <Grid Row="1" Margin="0,0,0,16">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="*" />
+      </Grid.ColumnDefinitions>
+      <Border Grid.Column="0" Background="{DynamicResource SurfaceBrush}" CornerRadius="8" Padding="16" Margin="0,0,8,0">
+        <StackPanel>
+          <TextBlock Text="Tổng số lần chạy" Foreground="{DynamicResource MutedTextBrush}" FontSize="11" />
+          <TextBlock Foreground="#2196F3" FontSize="28" FontWeight="Bold" Text="{Binding TotalCount}" />
+        </StackPanel>
+      </Border>
+      <Border Grid.Column="1" Background="{DynamicResource SurfaceBrush}" CornerRadius="8" Padding="16" Margin="0,0,8,0">
+        <StackPanel>
+          <TextBlock Text="Thành công" Foreground="{DynamicResource MutedTextBrush}" FontSize="11" />
+          <TextBlock Foreground="#4CAF50" FontSize="28" FontWeight="Bold" Text="{Binding CompletedCount}" />
+        </StackPanel>
+      </Border>
+      <Border Grid.Column="2" Background="{DynamicResource SurfaceBrush}" CornerRadius="8" Padding="16">
+        <StackPanel>
+          <TextBlock Text="Thất bại" Foreground="{DynamicResource MutedTextBrush}" FontSize="11" />
+          <TextBlock Foreground="#F44336" FontSize="28" FontWeight="Bold" Text="{Binding FailedCount}" />
+        </StackPanel>
+      </Border>
+    </Grid>
+    <DataGrid Name="HistoryGrid" Grid.Row="2" AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="True" ClipboardCopyMode="IncludeHeader" SelectionUnit="FullRow" Background="{DynamicResource SurfaceBrush}" Foreground="{DynamicResource PrimaryTextBrush}" BorderBrush="{DynamicResource PanelBrush}" BorderThickness="1" RowBackground="{DynamicResource SurfaceBrush}" AlternatingRowBackground="{DynamicResource SurfaceAltBrush}" GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="#334155" HeadersVisibility="Column" ColumnHeaderHeight="36" ColumnHeaderStyle="{StaticResource ColHeader}" RowHeight="36" VerticalContentAlignment="Center" SelectionMode="Extended" ToolTip="Chọn một hoặc nhiều dòng rồi nhấn Ctrl+C để sao chép dạng bảng" ItemsSource="{Binding Entries}" SelectedItem="{Binding SelectedEntry}" CopyingRowClipboardContent="HistoryGrid_CopyingRowClipboardContent">
+      <DataGrid.RowStyle>
+        <Style TargetType="{x:Type DataGridRow}">
+          <Setter Property="BorderThickness" Value="0" />
+          <Style.Triggers>
+            <Trigger Property="DataGridRow.IsSelected" Value="True">
+              <Setter Property="Background" Value="{DynamicResource BorderSubtleBrush}" />
+              <Setter Property="BorderBrush" Value="Transparent" />
+              <Setter Property="BorderThickness" Value="0" />
+            </Trigger>
+            <Trigger Property="UIElement.IsMouseOver" Value="True">
+              <Setter Property="Background" Value="#1A2E4A" />
+            </Trigger>
+          </Style.Triggers>
+        </Style>
+      </DataGrid.RowStyle>
+      <DataGrid.CellStyle>
+        <Style TargetType="{x:Type DataGridCell}">
+          <Setter Property="BorderThickness" Value="0" />
+          <Setter Property="FrameworkElement.FocusVisualStyle" Value="{x:Null}" />
+          <Setter Property="VerticalContentAlignment" Value="Center" />
+          <Style.Triggers>
+            <Trigger Property="DataGridCell.IsSelected" Value="True">
+              <Setter Property="Background" Value="Transparent" />
+              <Setter Property="BorderBrush" Value="Transparent" />
+              <Setter Property="BorderThickness" Value="0" />
+              <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
+            </Trigger>
+          </Style.Triggers>
+        </Style>
+      </DataGrid.CellStyle>
+      <DataGrid.Columns>
+        <DataGridTemplateColumn Header="" Width="38" CanUserSort="False">
+          <DataGridTemplateColumn.CellTemplate>
+            <DataTemplate>
+              <Button Width="28" Height="28" Padding="4" Background="Transparent" BorderThickness="0" Foreground="{DynamicResource MutedTextBrush}" ToolTip="Copy dòng này" CommandParameter="{Binding}" Click="CopyRowButton_Click">
+                <md:PackIcon Kind="ContentCopy" Width="16" Height="16" />
+              </Button>
+            </DataTemplate>
+          </DataGridTemplateColumn.CellTemplate>
+        </DataGridTemplateColumn>
+        <DataGridTextColumn Header="THỜI GIAN" Width="132" Binding="{Binding StartTime, StringFormat=dd/MM/yyyy HH:mm:ss}">
+          <DataGridBoundColumn.ElementStyle>
+            <Style TargetType="{x:Type TextBlock}">
+              <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
+              <Setter Property="Margin" Value="10,0" />
+            </Style>
+          </DataGridBoundColumn.ElementStyle>
+        </DataGridTextColumn>
+        <DataGridTextColumn Header="WORKFLOW" Width="150" Binding="{Binding WorkflowName}">
+          <DataGridBoundColumn.ElementStyle>
+            <Style TargetType="{x:Type TextBlock}">
+              <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
+              <Setter Property="Margin" Value="10,0" />
+              <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+            </Style>
+          </DataGridBoundColumn.ElementStyle>
+        </DataGridTextColumn>
+        <DataGridTemplateColumn Header="TRẠNG THÁI" Width="86">
+          <DataGridTemplateColumn.CellTemplate>
+            <DataTemplate>
+              <Border CornerRadius="3" Padding="5,2" HorizontalAlignment="Left" Margin="4,0" VerticalAlignment="Center" Background="{Binding Status, Converter={StaticResource StatusToColor}}">
+                <TextBlock Foreground="{DynamicResource PrimaryTextBrush}" FontSize="10" FontWeight="Bold">
+                  <TextBlock.Text>
+                    <MultiBinding Converter="{StaticResource StatusToText}">
+                      <Binding Path="Status" />
+                      <Binding Path="Language" Source="{x:Static services:LocalizationService.Instance}" />
+                    </MultiBinding>
+                  </TextBlock.Text>
+                </TextBlock>
+              </Border>
+            </DataTemplate>
+          </DataGridTemplateColumn.CellTemplate>
+        </DataGridTemplateColumn>
+        <DataGridTemplateColumn Header="THỜI LƯỢNG" Width="78">
+          <DataGridTemplateColumn.CellTemplate>
+            <DataTemplate>
+              <TextBlock Foreground="{DynamicResource MutedTextBrush}" Margin="6,0" VerticalAlignment="Center" Text="{Binding Duration, StringFormat='{}{0:mm\\:ss\\.ff}'}" />
+            </DataTemplate>
+          </DataGridTemplateColumn.CellTemplate>
+        </DataGridTemplateColumn>
+        <DataGridTemplateColumn Header="STEPS" Width="58">
+          <DataGridTemplateColumn.CellTemplate>
+            <DataTemplate>
+              <StackPanel Orientation="Horizontal" Margin="5,0" VerticalAlignment="Center">
+                <TextBlock Foreground="#4CAF50" FontWeight="Bold" Text="{Binding TotalSteps}" />
+              </StackPanel>
+            </DataTemplate>
+          </DataGridTemplateColumn.CellTemplate>
+        </DataGridTemplateColumn>
+        <DataGridTextColumn Header="NGUỒN" Width="76" Binding="{Binding TriggerSource}">
+          <DataGridBoundColumn.ElementStyle>
+            <Style TargetType="{x:Type TextBlock}">
+              <Setter Property="Foreground" Value="{DynamicResource MutedTextBrush}" />
+              <Setter Property="Margin" Value="6,0" />
+              <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+            </Style>
+          </DataGridBoundColumn.ElementStyle>
+        </DataGridTextColumn>
+        <DataGridTextColumn Header="GHI CHÚ" Width="*" MinWidth="260" Binding="{Binding FirstError}">
+          <DataGridBoundColumn.ElementStyle>
+            <Style TargetType="{x:Type TextBlock}">
+              <Setter Property="Foreground" Value="#F44336" />
+              <Setter Property="Margin" Value="6,0" />
+              <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+              <Setter Property="TextWrapping" Value="NoWrap" />
+            </Style>
+          </DataGridBoundColumn.ElementStyle>
+        </DataGridTextColumn>
+      </DataGrid.Columns>
+    </DataGrid>
+    <Border Grid.Row="3" Background="{DynamicResource SurfaceAltBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="0,1,0,0" MaxHeight="220" Margin="0,8,0,0" Visibility="{Binding SelectedEntry, Converter={StaticResource NullToVis}}">
+      <Grid>
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <DockPanel Grid.Row="0" Margin="12,8">
+          <TextBlock DockPanel.Dock="Left" Foreground="{DynamicResource MutedTextBrush}" FontSize="12" FontWeight="Bold" VerticalAlignment="Center" Text="{Binding SelectedEntry.WorkflowName, StringFormat=Chi tiết: {0}}" />
+          <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" HorizontalAlignment="Right">
+            <TextBlock Foreground="{DynamicResource MutedTextBrush}" FontSize="11" Margin="0,0,12,0" VerticalAlignment="Center" Text="{Binding SelectedEntry.TotalSteps, StringFormat='{}{0} Steps'}" />
+            <Button Width="26" Height="26" Padding="4" Background="Transparent" BorderThickness="0" Foreground="{DynamicResource MutedTextBrush}" ToolTip="Copy chi tiết các bước" Click="CopyStepsButton_Click">
+              <md:PackIcon Kind="ContentCopy" Width="14" Height="14" />
+            </Button>
+          </StackPanel>
+        </DockPanel>
+        <Grid Row="1">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="4*" />
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="5*" />
+          </Grid.ColumnDefinitions>
+          <Grid Column="0">
+            <Grid.RowDefinitions>
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <Grid Row="0" Margin="12,0,12,4">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="20" />
+                <ColumnDefinition Width="30" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+              </Grid.ColumnDefinitions>
+              <TextBlock Grid.Column="1" Text="STT" Foreground="{DynamicResource MutedTextBrush}" FontSize="10" FontWeight="Bold" />
+              <TextBlock Grid.Column="2" Text="TÊN BƯỚC" Foreground="{DynamicResource MutedTextBrush}" FontSize="10" FontWeight="Bold" Margin="6,0" />
+              <TextBlock Grid.Column="3" Text="THỜI LƯỢNG" Foreground="{DynamicResource MutedTextBrush}" FontSize="10" FontWeight="Bold" Margin="8,0,0,0" />
+            </Grid>
+            <ListView Grid.Row="1" Background="Transparent" BorderThickness="0" Foreground="{DynamicResource PrimaryTextBrush}" ScrollViewer.HorizontalScrollBarVisibility="Disabled" ItemsSource="{Binding SelectedEntry.Steps}">
+              <ItemsControl.ItemContainerStyle>
+                <Style TargetType="{x:Type ListViewItem}">
+                  <Setter Property="Padding" Value="0" />
+                  <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                  <Setter Property="Background" Value="Transparent" />
+                  <Setter Property="BorderThickness" Value="0" />
+                </Style>
+              </ItemsControl.ItemContainerStyle>
+              <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                  <Grid Margin="12,2">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="20" />
+                      <ColumnDefinition Width="30" />
+                      <ColumnDefinition Width="*" />
+                      <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <md:PackIcon Grid.Column="0" Width="14" Height="14" VerticalAlignment="Center">
+                      <FrameworkElement.Style>
+                        <Style TargetType="{x:Type md:PackIcon}">
+                          <Setter Property="md:PackIcon.Kind" Value="CheckCircle" />
+                          <Setter Property="Foreground" Value="#4CAF50" />
+                          <Style.Triggers>
+                            <DataTrigger Value="False" Binding="{Binding Success}">
+                              <Setter Property="md:PackIcon.Kind" Value="CloseCircle" />
+                              <Setter Property="Foreground" Value="#F44336" />
+                            </DataTrigger>
+                          </Style.Triggers>
+                        </Style>
+                      </FrameworkElement.Style>
+                    </md:PackIcon>
+                    <TextBlock Grid.Column="1" Foreground="{DynamicResource MutedTextBrush}" VerticalAlignment="Center" FontWeight="Bold" Margin="4,0" Text="{Binding StepIndex, StringFormat='{}{0}.'}" />
+                    <TextBlock Grid.Column="2" Foreground="{DynamicResource SecondaryTextBrush}" VerticalAlignment="Center" Margin="6,0" Text="{Binding StepName}" />
+                    <TextBlock Grid.Column="3" Foreground="{DynamicResource MutedTextBrush}" FontSize="11" VerticalAlignment="Center" Margin="8,0,0,0" Text="{Binding DurationMs, StringFormat='{}{0:F0}ms'}" />
+                  </Grid>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ListView>
+          </Grid>
+          <Border Grid.Column="1" Width="1" Background="#2A3F5F" Margin="4,0,4,8" Visibility="{Binding SelectedEntry.FirstError, Converter={StaticResource NullToVis}}" />
+          <Grid Column="2" Margin="12,0,12,8" Visibility="{Binding SelectedEntry.FirstError, Converter={StaticResource NullToVis}}">
+            <Grid.RowDefinitions>
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <DockPanel Grid.Row="0" Margin="0,0,0,6">
+              <TextBlock DockPanel.Dock="Left" Text="GHI CHÚ CHI TIẾT (FULL NOTE)" Foreground="#64B5F6" FontSize="10" FontWeight="Bold" VerticalAlignment="Center" />
+              <Button DockPanel.Dock="Right" HorizontalAlignment="Right" Width="26" Height="26" Padding="4" Background="Transparent" BorderThickness="0" Foreground="{DynamicResource MutedTextBrush}" ToolTip="Copy ghi chú chi tiết" Click="CopyNotesButton_Click">
+                <md:PackIcon Kind="ContentCopy" Width="14" Height="14" />
+              </Button>
+            </DockPanel>
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+              <TextBlock Foreground="#EF5350" FontSize="11" TextWrapping="Wrap" LineHeight="16" Text="{Binding SelectedEntry.FirstError}" />
+            </ScrollViewer>
+          </Grid>
+        </Grid>
+      </Grid>
+    </Border>
+  </Grid>
+</UserControl>

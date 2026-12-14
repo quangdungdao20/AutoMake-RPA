@@ -1,20 +1,59 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
-
-  <ItemGroup>
-    <ProjectReference Include="..\AutoMake.Core\AutoMake.Core.csproj" />
-    <ProjectReference Include="..\AutoMake.Workflow\AutoMake.Workflow.csproj" />
-    <ProjectReference Include="..\AutoMake.Desktop\AutoMake.Desktop.csproj" />
-    <ProjectReference Include="..\AutoMake.Browser\AutoMake.Browser.csproj" />
-    <ProjectReference Include="..\AutoMake.Infrastructure\AutoMake.Infrastructure.csproj" />
-    <ProjectReference Include="..\AutoMake.Scripting\AutoMake.Scripting.csproj" />
-  </ItemGroup>
-
+<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
+    <AssemblyName>AutoMake.App</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
     <OutputType>WinExe</OutputType>
-    <TargetFramework>net10.0-windows</TargetFramework>
-    <Nullable>enable</Nullable>
-    <ImplicitUsings>enable</ImplicitUsings>
-    <UseWPF>true</UseWPF>
+    <UseWPF>True</UseWPF>
+    <TargetFramework>net10.0-windows10.0.26100.0</TargetFramework>
+    <SupportedOSPlatformVersion>10.0.19041.0</SupportedOSPlatformVersion>
+    <PlatformTarget>x64</PlatformTarget>
+    <Version>1.0.0</Version>
+    <Platforms>AnyCPU;x64</Platforms>
   </PropertyGroup>
-
+  <PropertyGroup>
+    <LangVersion>12.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <RootNamespace>AutoMake.App</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Resource Include="app.ico" />
+    <Content Include="assets\**\*"><CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory></Content>
+    <Content Include="..\docs\manual\**\*.md" Link="manual\%(RecursiveDir)%(Filename)%(Extension)">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="ClosedXML" Version="0.105.1" />
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <PackageReference Include="Hardcodet.NotifyIcon.Wpf" Version="2.0.1" />
+    <PackageReference Include="InputSimulatorStandard" Version="1.0.0" />
+    <PackageReference Include="MaterialDesignThemes" Version="5.4.0" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.0" />
+  </ItemGroup>
+  <PropertyGroup>
+    <NoWarn>$(NoWarn);CS8632</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\AutoMake.Abstractions\AutoMake.Abstractions.csproj" />
+    <ProjectReference Include="..\AutoMake.Core\AutoMake.Core.csproj" />
+    <ProjectReference Include="..\AutoMake.Triggers\AutoMake.Triggers.csproj" />
+    <ProjectReference Include="..\AutoMake.Automation\AutoMake.Automation.csproj" />
+    <ProjectReference Include="..\AutoMake.Updater\AutoMake.Updater.csproj" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+  <ItemGroup>
+    <ApplicationDefinition Remove="app.xaml" />
+    <Page Include="app.xaml" />
+  </ItemGroup>
+  <Target Name="CopyUpdater" AfterTargets="Build;Publish">
+    <ItemGroup>
+      <UpdaterFiles Include="$(MSBuildProjectDirectory)\..\AutoMake.Updater\bin\$(Configuration)\net10.0\AutoMake.Updater.dll" />
+      <UpdaterFiles Include="$(MSBuildProjectDirectory)\..\AutoMake.Updater\bin\$(Configuration)\net10.0\AutoMake.Updater.runtimeconfig.json" />
+    </ItemGroup>
+    <Copy SourceFiles="@(UpdaterFiles)" DestinationFolder="$(TargetDir)" SkipUnchangedFiles="true" Condition="Exists('%(UpdaterFiles.Identity)')" />
+    <Copy SourceFiles="@(UpdaterFiles)" DestinationFolder="$(PublishDir)" SkipUnchangedFiles="true" Condition="'$(PublishDir)' != '' and Exists('%(UpdaterFiles.Identity)')" />
+  </Target>
 </Project>

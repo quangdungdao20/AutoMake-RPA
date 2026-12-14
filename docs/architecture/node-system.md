@@ -19,4 +19,4 @@ Mỗi node bao gồm:
 
 ## Tùy chỉnh
 
-Dễ dàng tạo node mới bằng cách kế thừa từ lớp node cơ sở trong `AutoMake.Workflow.Nodes`.
+Các loại step và hợp đồng thực thi được định nghĩa trong `AutoMake.Abstractions`; engine điều phối và thực thi step nằm trong `AutoMake.Core`. Executor cho thao tác desktop/web nằm trong `AutoMake.Automation`.

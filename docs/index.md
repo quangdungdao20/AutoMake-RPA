@@ -1,6 +1,6 @@
 # AutoMake Documentation
 
-Chào mừng bạn đến với hệ thống tài liệu của **AutoMake** – RPA Studio được xây dựng trên **.NET 10 LTS + WPF**.
+Chào mừng bạn đến với hệ thống tài liệu của **AutoMake** – AutoMake được xây dựng trên **.NET 10 + WPF**.
 
 ## Giới thiệu
 
@@ -8,9 +8,10 @@ AutoMake là công cụ tự động hóa quy trình làm việc (Robotic Proces
 
 ### Đặc điểm nổi bật
 
-- **WPF Application** – Giao diện hiện đại trên .NET 10
+- **WPF Application** – Giao diện trên .NET 10
 - **Workflow Designer** – Kéo thả node để thiết kế quy trình tự động hóa
-- **Desktop Automation** – Tự động hóa ứng dụng Windows
+- **Desktop Automation** – Tự động hóa ứng dụng Windows bằng FlaUI
+- **WPF workflow editor** – List-based step editing with drag and drop
 - **Browser Automation** – Tự động hóa trình duyệt web
 - **Scripting** – Hỗ trợ viết script mở rộng tính năng
 - **Modular Architecture** – Tách biệt rõ ràng giữa các lớp
@@ -30,19 +31,16 @@ AutoMake là công cụ tự động hóa quy trình làm việc (Robotic Proces
 
 ```
 AutoMake/
-├── AutoMake.App/          # WPF Application – điểm khởi chạy
-├── AutoMake.Core/         # Mô hình và interface dùng chung
-├── AutoMake.Desktop/      # Tự động hóa desktop
-├── AutoMake.Browser/      # Tự động hóa trình duyệt
-├── AutoMake.Workflow/     # Workflow engine
-├── AutoMake.Infrastructure/ # Lưu trữ, logging, cấu hình, DI
-├── AutoMake.Scripting/    # Runtime script và bảo mật
-├── tests/                 # Unit tests (xUnit)
-└── docs/                  # Tài liệu (VitePress)
+├── AutoMake.App/          # WPF UI
+├── AutoMake.Abstractions/ # Model và interface dùng chung
+├── AutoMake.Core/         # Workflow engine và jobs
+├── AutoMake.Automation/   # Executor desktop, browser và thiết bị
+├── AutoMake.Triggers/     # Dịch vụ trigger
+└── docs/                  # Tài liệu
 ```
 
 ---
 
 <div style="margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #eaeaea; font-size: 0.9rem; color: #666;">
-  AutoMake RPA Studio · Xây dựng với .NET 10 + WPF · Tài liệu bởi VitePress
+  AutoMake AutoMake · Xây dựng với .NET 10 + WPF · Tài liệu bởi VitePress
 </div>

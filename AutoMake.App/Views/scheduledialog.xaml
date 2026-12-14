@@ -1,0 +1,83 @@
+<Window x:Class="AutoMake.App.Views.ScheduleDialog" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:md="http://materialdesigninxaml.net/winfx/xaml/themes" xmlns:services="clr-namespace:AutoMake.App.Services" Width="460" Height="560" WindowStyle="None" Background="{DynamicResource WindowBackgroundBrush}" WindowStartupLocation="CenterOwner" ResizeMode="NoResize" xmlns:views="clr-namespace:AutoMake.App.Views" Title="{Binding ScheduleDialogTitle, Source={x:Static services:LocalizationService.Instance}}">
+  <WindowChrome.WindowChrome>
+    <WindowChrome CaptionHeight="0" ResizeBorderThickness="0" UseAeroCaptionButtons="False" />
+  </WindowChrome.WindowChrome>
+  <Border Background="{DynamicResource WindowBackgroundBrush}" BorderBrush="{DynamicResource PanelBrush}" BorderThickness="1">
+    <Grid>
+      <Grid.RowDefinitions>
+        <RowDefinition Height="48" />
+        <RowDefinition Height="*" />
+        <RowDefinition Height="52" />
+      </Grid.RowDefinitions>
+      <Border Grid.Row="0" Background="{DynamicResource SurfaceBrush}" CornerRadius="10,10,0,0" MouseLeftButtonDown="TitleBar_Drag">
+        <Grid Margin="16,0">
+          <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+            <md:PackIcon Kind="CalendarClock" Width="18" Height="18" Foreground="#5C6BC0" Margin="0,0,8,0" />
+            <TextBlock Foreground="{DynamicResource MutedTextBrush}" FontSize="13" Text="{Binding ScheduleDialogPrefix, Source={x:Static services:LocalizationService.Instance}}" />
+            <TextBlock Name="JobNameText" Foreground="{DynamicResource PrimaryTextBrush}" FontSize="13" FontWeight="Medium" />
+          </StackPanel>
+          <Button HorizontalAlignment="Right" Style="{StaticResource MaterialDesignFlatButton}" Width="32" Height="32" Padding="0" Click="Close_Click">
+            <md:PackIcon Kind="Close" Foreground="{DynamicResource MutedTextBrush}" />
+          </Button>
+        </Grid>
+      </Border>
+      <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="16,12">
+          <TextBlock Foreground="{DynamicResource MutedTextBrush}" FontSize="11" FontWeight="Bold" Margin="0,0,0,6" Text="{Binding SetSchedules, Source={x:Static services:LocalizationService.Instance}}" />
+          <StackPanel Name="ScheduleListPanel" Margin="0,0,0,12" />
+          <Separator Background="{DynamicResource BorderSubtleBrush}" Margin="0,4,0,12" />
+          <TextBlock Foreground="#2196F3" FontSize="11" FontWeight="Bold" Margin="0,0,0,8" Text="{Binding AddNewSchedule, Source={x:Static services:LocalizationService.Instance}}" />
+          <TextBlock Foreground="{DynamicResource MutedTextBrush}" FontSize="11" Margin="0,0,0,4" Text="{Binding ScheduleTypeLabel, Source={x:Static services:LocalizationService.Instance}}" />
+          <ComboBox Name="TypeCombo" Style="{StaticResource MaterialDesignOutlinedComboBox}" Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,10" SelectionChanged="TypeCombo_Changed">
+            <ComboBoxItem Tag="Daily" Content="{Binding DailyLabel, Source={x:Static services:LocalizationService.Instance}}" />
+            <ComboBoxItem Tag="Weekdays" Content="{Binding WeekdaysLabel, Source={x:Static services:LocalizationService.Instance}}" />
+            <ComboBoxItem Tag="Weekly" Content="{Binding WeeklyLabel, Source={x:Static services:LocalizationService.Instance}}" />
+            <ComboBoxItem Tag="Monthly" Content="{Binding MonthlyLabel, Source={x:Static services:LocalizationService.Instance}}" />
+            <ComboBoxItem Tag="Interval" Content="{Binding IntervalScheduleLabel, Source={x:Static services:LocalizationService.Instance}}" />
+          </ComboBox>
+          <StackPanel Name="TimePanel">
+            <TextBlock Foreground="{DynamicResource MutedTextBrush}" FontSize="11" Margin="0,0,0,4" Text="{Binding TimeLabel, Source={x:Static services:LocalizationService.Instance}}" />
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+              <TextBox Name="HourBox" Text="09" Width="52" MaxLength="2" Style="{StaticResource MaterialDesignOutlinedTextBox}" Foreground="{DynamicResource PrimaryTextBrush}" TextAlignment="Center" TextChanged="Preview_Changed" />
+              <TextBlock Text=" : " Foreground="{DynamicResource PrimaryTextBrush}" FontSize="20" VerticalAlignment="Center" Margin="4,0" />
+              <TextBox Name="MinuteBox" Text="00" Width="52" MaxLength="2" Style="{StaticResource MaterialDesignOutlinedTextBox}" Foreground="{DynamicResource PrimaryTextBrush}" TextAlignment="Center" TextChanged="Preview_Changed" />
+            </StackPanel>
+          </StackPanel>
+          <StackPanel Name="DayPanel" Visibility="Collapsed" Margin="0,0,0,10">
+            <TextBlock Foreground="{DynamicResource MutedTextBrush}" FontSize="11" Margin="0,0,0,6" Text="{Binding ChooseRunDays, Source={x:Static services:LocalizationService.Instance}}" />
+            <UniformGrid Columns="4">
+              <CheckBox Name="MondayBox" IsChecked="True" Foreground="{DynamicResource MaterialDesignBody}" Content="{Binding MondayLabel, Source={x:Static services:LocalizationService.Instance}}" Checked="Preview_Changed" Unchecked="Preview_Changed" />
+              <CheckBox Name="TuesdayBox" Foreground="{DynamicResource MaterialDesignBody}" Content="{Binding TuesdayLabel, Source={x:Static services:LocalizationService.Instance}}" Checked="Preview_Changed" Unchecked="Preview_Changed" />
+              <CheckBox Name="WednesdayBox" Foreground="{DynamicResource MaterialDesignBody}" Content="{Binding WednesdayLabel, Source={x:Static services:LocalizationService.Instance}}" Checked="Preview_Changed" Unchecked="Preview_Changed" />
+              <CheckBox Name="ThursdayBox" Foreground="{DynamicResource MaterialDesignBody}" Content="{Binding ThursdayLabel, Source={x:Static services:LocalizationService.Instance}}" Checked="Preview_Changed" Unchecked="Preview_Changed" />
+              <CheckBox Name="FridayBox" Foreground="{DynamicResource MaterialDesignBody}" Content="{Binding FridayLabel, Source={x:Static services:LocalizationService.Instance}}" Checked="Preview_Changed" Unchecked="Preview_Changed" />
+              <CheckBox Name="SaturdayBox" Foreground="{DynamicResource MaterialDesignBody}" Content="{Binding SaturdayLabel, Source={x:Static services:LocalizationService.Instance}}" Checked="Preview_Changed" Unchecked="Preview_Changed" />
+              <CheckBox Name="SundayBox" Foreground="{DynamicResource MaterialDesignBody}" Content="{Binding SundayLabel, Source={x:Static services:LocalizationService.Instance}}" Checked="Preview_Changed" Unchecked="Preview_Changed" />
+            </UniformGrid>
+          </StackPanel>
+          <StackPanel Name="DomPanel" Visibility="Collapsed" Margin="0,0,0,10">
+            <TextBlock Foreground="{DynamicResource MutedTextBrush}" FontSize="11" Margin="0,0,0,4" Text="{Binding DayOfMonthLabel, Source={x:Static services:LocalizationService.Instance}}" />
+            <TextBox Name="DomBox" Text="1" Width="80" MaxLength="2" HorizontalAlignment="Left" Style="{StaticResource MaterialDesignOutlinedTextBox}" Foreground="{DynamicResource PrimaryTextBrush}" TextChanged="Preview_Changed" />
+          </StackPanel>
+          <StackPanel Name="IntervalPanel" Visibility="Collapsed" Margin="0,0,0,10">
+            <TextBlock Foreground="{DynamicResource MutedTextBrush}" FontSize="11" Margin="0,0,0,4" Text="{Binding IntervalLabel, Source={x:Static services:LocalizationService.Instance}}" />
+            <TextBox Name="IntervalBox" Text="60" Width="100" MaxLength="5" HorizontalAlignment="Left" Style="{StaticResource MaterialDesignOutlinedTextBox}" Foreground="{DynamicResource PrimaryTextBrush}" TextChanged="Preview_Changed" />
+          </StackPanel>
+          <Border Background="{DynamicResource SurfaceBrush}" CornerRadius="6" Padding="12,8" Margin="0,4,0,10">
+            <StackPanel>
+              <TextBlock Foreground="{DynamicResource MutedTextBrush}" FontSize="11" Text="{Binding NextRunLabel, Source={x:Static services:LocalizationService.Instance}}" />
+              <TextBlock Name="NextRunPreview" Foreground="#2196F3" FontSize="12" FontWeight="Medium" Margin="0,3,0,0" />
+            </StackPanel>
+          </Border>
+          <Button Name="AddBtn" Background="{DynamicResource PanelBrush}" Foreground="#2196F3" BorderBrush="#2196F3" BorderThickness="1" Padding="12,8" HorizontalAlignment="Stretch" Content="{Binding AddThisSchedule, Source={x:Static services:LocalizationService.Instance}}" Click="AddSchedule_Click" />
+        </StackPanel>
+      </ScrollViewer>
+      <Border Grid.Row="2" Background="{DynamicResource SurfaceBrush}" CornerRadius="0,0,10,10" Padding="16,8">
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+          <Button Style="{StaticResource MaterialDesignOutlinedButton}" Foreground="{DynamicResource MutedTextBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" Padding="16,6" Margin="0,0,8,0" Content="{Binding Cancel, Source={x:Static services:LocalizationService.Instance}}" Click="Cancel_Click" />
+          <Button Style="{StaticResource MaterialDesignRaisedButton}" Background="#3F51B5" Foreground="{DynamicResource PrimaryTextBrush}" Padding="16,6" Content="{Binding SaveAllSchedules, Source={x:Static services:LocalizationService.Instance}}" Click="Save_Click" />
+        </StackPanel>
+      </Border>
+    </Grid>
+  </Border>
+</Window>

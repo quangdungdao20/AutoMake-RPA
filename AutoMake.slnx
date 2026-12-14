@@ -1,11 +1,23 @@
 <Solution>
+  <Configurations>
+    <Platform Name="Any CPU" />
+    <Platform Name="x64" />
+  </Configurations>
   <Folder Name="/docs/" />
-  <Folder Name="/tests/" />
-  <Project Path="AutoMake.App/AutoMake.App.csproj" />
-  <Project Path="AutoMake.Browser/AutoMake.Browser.csproj" />
-  <Project Path="AutoMake.Core/AutoMake.Core.csproj" />
-  <Project Path="AutoMake.Desktop/AutoMake.Desktop.csproj" />
-  <Project Path="AutoMake.Infrastructure/AutoMake.Infrastructure.csproj" />
-  <Project Path="AutoMake.Scripting/AutoMake.Scripting.csproj" />
-  <Project Path="AutoMake.Workflow/AutoMake.Workflow.csproj" />
+  <Project Path="AutoMake.Abstractions/AutoMake.Abstractions.csproj">
+    <Platform Solution="*|x64" Project="x64" />
+  </Project>
+  <Project Path="AutoMake.App/AutoMake.App.csproj">
+    <Platform Solution="*|x64" Project="x64" />
+  </Project>
+  <Project Path="AutoMake.Automation/AutoMake.Automation.csproj">
+    <Platform Solution="*|x64" Project="x64" />
+  </Project>
+  <Project Path="AutoMake.Core/AutoMake.Core.csproj">
+    <Platform Solution="*|x64" Project="x64" />
+  </Project>
+  <Project Path="AutoMake.Triggers/AutoMake.Triggers.csproj">
+    <Platform Solution="*|x64" Project="x64" />
+  </Project>
+  <Project Path="AutoMake.Updater/AutoMake.Updater.csproj" />
 </Solution>

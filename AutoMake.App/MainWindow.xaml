@@ -1,12 +1,423 @@
-﻿<Window x:Class="AutoMake.App.MainWindow"
-        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:AutoMake.App"
-        mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-    <Grid>
-
-    </Grid>
+<Window x:Class="AutoMake.App.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:md="http://materialdesigninxaml.net/winfx/xaml/themes"
+    xmlns:local="clr-namespace:AutoMake.App"
+    xmlns:vm="clr-namespace:AutoMake.App.ViewModels"
+    xmlns:views="clr-namespace:AutoMake.App.Views"
+    xmlns:services="clr-namespace:AutoMake.App.Services"
+    services:LocalizationBehavior.Enabled="True"
+    Title="AutoMake"
+    Height="800"
+    Width="1400"
+    WindowState="Maximized"
+    WindowStyle="None"
+    Background="{DynamicResource WindowBackgroundBrush}"
+    WindowStartupLocation="CenterScreen"
+    UseLayoutRounding="True"
+    TextOptions.TextFormattingMode="Display"
+    RenderOptions.BitmapScalingMode="HighQuality">
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="0"
+        ResizeBorderThickness="6"
+        UseAeroCaptionButtons="False"
+        GlassFrameThickness="0"/>
+    </WindowChrome.WindowChrome>
+    <FrameworkElement.Resources>
+        <ResourceDictionary>
+            <DataTemplate x:Key="{DataTemplateKey {x:Type vm:WorkflowEditorViewModel}}"
+          DataType="{x:Type vm:WorkflowEditorViewModel}">
+                <views:WorkflowEditorView/>
+            </DataTemplate>
+            <DataTemplate x:Key="{DataTemplateKey {x:Type vm:ExecutionViewModel}}"
+          DataType="{x:Type vm:ExecutionViewModel}">
+                <views:ExecutionView/>
+            </DataTemplate>
+            <DataTemplate x:Key="{DataTemplateKey {x:Type vm:JobQueueViewModel}}"
+          DataType="{x:Type vm:JobQueueViewModel}">
+                <views:JobQueueView/>
+            </DataTemplate>
+            <DataTemplate x:Key="{DataTemplateKey {x:Type vm:JobsLibraryViewModel}}"
+          DataType="{x:Type vm:JobsLibraryViewModel}">
+                <views:JobsLibraryView/>
+            </DataTemplate>
+            <DataTemplate x:Key="{DataTemplateKey {x:Type vm:TriggerManagerViewModel}}"
+          DataType="{x:Type vm:TriggerManagerViewModel}">
+                <views:TriggerManagerView/>
+            </DataTemplate>
+            <DataTemplate x:Key="{DataTemplateKey {x:Type vm:SettingsViewModel}}"
+          DataType="{x:Type vm:SettingsViewModel}">
+                <views:SettingsView/>
+            </DataTemplate>
+            <DataTemplate x:Key="{DataTemplateKey {x:Type vm:JobHistoryViewModel}}"
+          DataType="{x:Type vm:JobHistoryViewModel}">
+                <views:JobHistoryView/>
+            </DataTemplate>
+        </ResourceDictionary>
+    </FrameworkElement.Resources>
+    <Border Background="{DynamicResource WindowBackgroundBrush}"
+      BorderBrush="{DynamicResource PanelBrush}"
+      BorderThickness="1">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="35"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <Border Grid.Row="0"
+          Background="{DynamicResource SurfaceBrush}"
+          BorderBrush="#4B6E9C"
+          BorderThickness="0,0,0,1"
+          MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0"
+              Orientation="Horizontal"
+              VerticalAlignment="Center"
+              Margin="10,0,0,0">
+                        <Image Width="30"
+                   Height="24"
+                   Source="pack://application:,,,/AutoMake.App;component/app.ico"
+                   Stretch="Uniform"
+                   ToolTip="AutoMake"/>
+                        <Menu Background="Transparent"
+                Foreground="{DynamicResource PrimaryTextBrush}"
+                FontFamily="Segoe UI"
+                FontSize="12"
+                VerticalAlignment="Center">
+                            <Menu.Resources>
+                                <Style TargetType="{x:Type ContextMenu}">
+                                    <Setter Property="Background" Value="{DynamicResource SurfaceBrush}"/>
+                                    <Setter Property="BorderBrush" Value="{DynamicResource BorderSubtleBrush}"/>
+                                    <Setter Property="BorderThickness" Value="1"/>
+                                    <Setter Property="HasDropShadow" Value="True"/>
+                                </Style>
+                                <Style TargetType="{x:Type MenuItem}">
+                                    <Setter Property="Padding"
+                      Value="9,5"/>
+                                    <Setter Property="Foreground"
+                      Value="{DynamicResource PrimaryTextBrush}"/>
+                                    <Setter Property="Background"
+                      Value="{DynamicResource SurfaceBrush}"/>
+                                    <Setter Property="BorderBrush"
+                      Value="{DynamicResource SurfaceBrush}"/>
+                                </Style>
+                                <Style TargetType="{x:Type Separator}">
+                                    <Setter Property="Margin" Value="6,3"/>
+                                    <Setter Property="Background"
+                      Value="{DynamicResource BorderSubtleBrush}"/>
+                                </Style>
+                            </Menu.Resources>
+                            <MenuItem Header="File">
+                                <MenuItem Header="New Workflow"
+                    InputGestureText="Ctrl+N"
+                    Command="{Binding NewWorkflowCommand}"/>
+                                <MenuItem Header="Open Workflow..."
+                    InputGestureText="Ctrl+O"
+                    Command="{Binding OpenWorkflowCommand}"/>
+                                <MenuItem Header="Save Workflow"
+                    InputGestureText="Ctrl+S"
+                    Command="{Binding SaveWorkflowCommand}"/>
+                                <Separator/>
+                                <MenuItem Header="Exit"
+                    Click="CloseButton_Click"/>
+                            </MenuItem>
+                            <MenuItem Header="Edit">
+                                <MenuItem Header="Undo"
+                    InputGestureText="Ctrl+Z"
+                    Command="{Binding Editor.UndoCommand}"/>
+                                <MenuItem Header="Redo"
+                    InputGestureText="Ctrl+Shift+Z"
+                    Command="{Binding Editor.RedoCommand}"/>
+                                <Separator/>
+                                <MenuItem Header="Copy"
+                    InputGestureText="Ctrl+C"
+                    Command="{Binding Editor.CopySelectedNodeCommand}"/>
+                                <MenuItem Header="Paste"
+                    InputGestureText="Ctrl+V"
+                    Command="{Binding Editor.PasteNodeCommand}"/>
+                            </MenuItem>
+                            <MenuItem Header="Run">
+                                <MenuItem Header="Run Workflow"
+                    InputGestureText="F5"
+                    Command="{Binding RunWorkflowCommand}"/>
+                                <MenuItem Header="Stop Workflow"
+                    InputGestureText="F6"
+                    Command="{Binding StopWorkflowCommand}"/>
+                            </MenuItem>
+                            <MenuItem Header="Tools">
+                                <MenuItem Header="Jobs Library"
+                    Command="{Binding NavigateCommand}"
+                    CommandParameter="Jobs"/>
+                                <MenuItem Header="Job Queue"
+                    Command="{Binding NavigateCommand}"
+                    CommandParameter="Queue"/>
+                                <MenuItem Header="Triggers"
+                    Command="{Binding NavigateCommand}"
+                    CommandParameter="Triggers"/>
+                                <MenuItem Header="Run History"
+                    Command="{Binding NavigateCommand}"
+                    CommandParameter="History"/>
+                                <Separator/>
+                                <MenuItem Header="Keep screen awake"
+                    IsCheckable="True"
+                    IsChecked="{Binding KeepAwake}"/>
+                            </MenuItem>
+                            <MenuItem Header="Settings"
+                  Command="{Binding NavigateCommand}"
+                  CommandParameter="Settings"/>
+                            <MenuItem Header="Language">
+                                <MenuItem Header="Tiếng Việt"
+                    Tag="Vi"
+                    Click="LanguageMenuItem_Click"/>
+                                <MenuItem Header="English"
+                    Tag="En"
+                    Click="LanguageMenuItem_Click"/>
+                                <MenuItem Header="한국어"
+                    Tag="Ko"
+                    Click="LanguageMenuItem_Click"/>
+                            </MenuItem>
+                            <MenuItem Header="Help">
+                                <MenuItem Header="Open Manual"
+                    Command="{Binding OpenManualCommand}"/>
+                                <MenuItem Header="About AutoMake"
+                    Click="AboutMenuItem_Click"/>
+                            </MenuItem>
+                            <MenuItem Header="About"
+                            Click="AboutMenuItem_Click"/>
+                        </Menu>
+                    </StackPanel>
+                    <StackPanel Grid.Column="1"
+              Orientation="Horizontal"
+              HorizontalAlignment="Center"
+              VerticalAlignment="Center">
+                        <TextBox Foreground="{DynamicResource SecondaryTextBrush}"
+                FontSize="13"
+                Background="Transparent"
+                BorderThickness="0,0,0,1"
+                BorderBrush="{DynamicResource BorderSubtleBrush}"
+                CaretBrush="#2196F3"
+                SelectionBrush="#2196F3"
+                VerticalAlignment="Center"
+                MinWidth="140"
+                MaxWidth="320"
+                TextAlignment="Center"
+                Padding="6,2"
+                ToolTip="Nhấp để đổi tên workflow"
+                Text="{Binding Editor.WorkflowName, UpdateSourceTrigger=PropertyChanged}"/>
+                        <md:PackIcon Kind="Circle"
+                Width="8"
+                Height="8"
+                Foreground="#FFC107"
+                Margin="6,0,0,0"
+                VerticalAlignment="Center"
+                Visibility="{Binding Editor.IsDirty, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="3"
+              Orientation="Horizontal">
+                        <Button Width="45"
+                Background="Transparent"
+                BorderThickness="0"
+                Style="{StaticResource MaterialDesignFlatButton}"
+                Click="MinimizeButton_Click">
+                            <md:PackIcon Kind="WindowMinimize"
+                  Foreground="{DynamicResource MutedTextBrush}"/>
+                        </Button>
+                        <Button Width="45"
+                Background="Transparent"
+                BorderThickness="0"
+                Style="{StaticResource MaterialDesignFlatButton}"
+                Click="MaximizeButton_Click">
+                            <md:PackIcon Kind="WindowMaximize"
+                  Foreground="{DynamicResource MutedTextBrush}"/>
+                        </Button>
+                        <Button Width="45"
+                Background="Transparent"
+                BorderThickness="0"
+                Style="{StaticResource MaterialDesignFlatButton}"
+                Click="CloseButton_Click">
+                            <md:PackIcon Kind="WindowClose"
+                  Foreground="{DynamicResource MutedTextBrush}"/>
+                        </Button>
+                    </StackPanel>
+                </Grid>
+            </Border>
+            <Grid Row="1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="25.667"/>
+                    <ColumnDefinition Width="38.333"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Border Grid.Column="0"
+                Background="{DynamicResource SurfaceBrush}"
+                BorderBrush="#4B6E9C"
+                BorderThickness="0,0,1,0"
+            Grid.ColumnSpan="2">
+                    <ListBox Name="NavList"
+              Background="Transparent"
+              BorderThickness="1"
+              SelectedValuePath="Tag"
+              SelectedValue="{Binding SelectedNav}"
+              SelectionChanged="NavList_SelectionChanged">
+                        <FrameworkElement.Resources>
+                            <ResourceDictionary>
+                                <Style x:Key="{x:Type TextBlock}"
+                    TargetType="{x:Type TextBlock}">
+                                    <Setter Property="FontSize"
+                      Value="11"/>
+                                    <Setter Property="FontWeight"
+                      Value="SemiBold"/>
+                                    <Setter Property="HorizontalAlignment"
+                      Value="Center"/>
+                                    <Setter Property="Foreground"
+                      Value="{DynamicResource MutedTextBrush}"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Value="True"
+                        Binding="{Binding Path=IsSelected, RelativeSource={RelativeSource AncestorType=ListBoxItem}}">
+                                            <Setter Property="Foreground"
+                          Value="#CFD8DC"/>
+                                            <Setter Property="FontWeight"
+                          Value="Bold"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                                <Style x:Key="{x:Type md:PackIcon}"
+                    TargetType="{x:Type md:PackIcon}">
+                                    <Setter Property="Width"
+                      Value="24"/>
+                                    <Setter Property="Height"
+                      Value="24"/>
+                                    <Setter Property="HorizontalAlignment"
+                      Value="Center"/>
+                                    <Setter Property="Foreground"
+                      Value="{DynamicResource MutedTextBrush}"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Value="True"
+                        Binding="{Binding Path=IsSelected, RelativeSource={RelativeSource AncestorType=ListBoxItem}}">
+                                            <Setter Property="Foreground"
+                          Value="#CFD8DC"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </ResourceDictionary>
+                        </FrameworkElement.Resources>
+                        <ItemsControl.ItemContainerStyle>
+                            <Style TargetType="{x:Type ListBoxItem}">
+                                <Setter Property="Padding"
+                    Value="0"/>
+                                <Setter Property="Height"
+                    Value="60"/>
+                                <Setter Property="HorizontalContentAlignment"
+                    Value="Center"/>
+                                <Setter Property="VerticalContentAlignment"
+                    Value="Center"/>
+                                <Setter Property="Background"
+                    Value="Transparent"/>
+                                <Setter Property="BorderBrush"
+                    Value="#15FFFFFF"/>
+                                <Setter Property="BorderThickness"
+                    Value="0,0,0,1"/>
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="{x:Type ListBoxItem}">
+                                            <Border Name="Bd"
+                          Background="{TemplateBinding Control.Background}"
+                          BorderBrush="{TemplateBinding Control.BorderBrush}"
+                          BorderThickness="{TemplateBinding Control.BorderThickness}"
+                          Padding="{TemplateBinding Control.Padding}"
+                          SnapsToDevicePixels="True">
+                                                <ContentPresenter HorizontalAlignment="{TemplateBinding Control.HorizontalContentAlignment}"
+                            VerticalAlignment="{TemplateBinding Control.VerticalContentAlignment}"
+                            SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}"/>
+                                            </Border>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="UIElement.IsMouseOver"
+                            Value="True">
+                                                    <Setter TargetName="Bd"
+                              Property="Border.Background"
+                              Value="#14FFFFFF"/>
+                                                    <Setter TargetName="Bd"
+                              Property="Border.BorderBrush"
+                              Value="#4B6E9C"/>
+                                                </Trigger>
+                                                <Trigger Property="ListBoxItem.IsSelected"
+                            Value="True">
+                                                    <Setter TargetName="Bd"
+                              Property="Border.Background"
+                              Value="#2B446F"/>
+                                                    <Setter TargetName="Bd"
+                              Property="Border.BorderBrush"
+                              Value="#CFD8DC"/>
+                                                    <Setter TargetName="Bd"
+                              Property="Border.BorderThickness"
+                              Value="4,0,0,1"/>
+                                                </Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </ItemsControl.ItemContainerStyle>
+                        <ListBoxItem Tag="Editor"
+                ToolTip="Workflow Editor">
+                            <StackPanel HorizontalAlignment="Center">
+                                <md:PackIcon Kind="PencilOutline"/>
+                                <TextBlock Text="{Binding Editor, Source={x:Static services:LocalizationService.Instance}}"/>
+                            </StackPanel>
+                        </ListBoxItem>
+                        <ListBoxItem Tag="Run"
+                ToolTip="Run &amp; Monitor">
+                            <StackPanel HorizontalAlignment="Center">
+                                <md:PackIcon Kind="PlayCircleOutline"/>
+                                <TextBlock Text="{Binding Run, Source={x:Static services:LocalizationService.Instance}}"/>
+                            </StackPanel>
+                        </ListBoxItem>
+                        <ListBoxItem Tag="Jobs"
+                ToolTip="Jobs Library">
+                            <StackPanel HorizontalAlignment="Center">
+                                <md:PackIcon Kind="BookmarkMultipleOutline"/>
+                                <TextBlock Text="{Binding Jobs, Source={x:Static services:LocalizationService.Instance}}"/>
+                            </StackPanel>
+                        </ListBoxItem>
+                        <ListBoxItem Tag="Queue"
+                ToolTip="Job Queue Monitor">
+                            <StackPanel HorizontalAlignment="Center">
+                                <md:PackIcon Kind="ViewListOutline"/>
+                                <TextBlock Text="{Binding Queue, Source={x:Static services:LocalizationService.Instance}}"/>
+                            </StackPanel>
+                        </ListBoxItem>
+                        <ListBoxItem Tag="Triggers"
+                ToolTip="Trigger Manager">
+                            <StackPanel HorizontalAlignment="Center">
+                                <md:PackIcon Kind="LightningBolt"/>
+                                <TextBlock Text="{Binding Triggers, Source={x:Static services:LocalizationService.Instance}}"/>
+                            </StackPanel>
+                        </ListBoxItem>
+                        <ListBoxItem Tag="Settings"
+                ToolTip="Settings">
+                            <StackPanel HorizontalAlignment="Center">
+                                <md:PackIcon Kind="CogOutline"/>
+                                <TextBlock Text="{Binding Settings, Source={x:Static services:LocalizationService.Instance}}"/>
+                            </StackPanel>
+                        </ListBoxItem>
+                        <ListBoxItem Tag="History"
+                ToolTip="Lịch sử chạy">
+                            <StackPanel HorizontalAlignment="Center">
+                                <md:PackIcon Kind="History"/>
+                                <TextBlock Text="{Binding History, Source={x:Static services:LocalizationService.Instance}}"/>
+                            </StackPanel>
+                        </ListBoxItem>
+                    </ListBox >
+                </Border>
+                <ContentControl Name="ContentHolder"
+            Grid.Column="2"/>
+            </Grid>
+        </Grid>
+    </Border>
 </Window>

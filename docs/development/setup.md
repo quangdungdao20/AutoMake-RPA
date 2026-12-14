@@ -12,4 +12,4 @@ Hướng dẫn thiết lập môi trường để phát triển AutoMake.
 
 ## Kiểm tra
 
-Chạy project `RPAStudio.Tests` để đảm bảo tất cả unit tests đều pass.
+Chưa có project test trong solution hiện tại.

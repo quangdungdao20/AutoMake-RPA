@@ -20,12 +20,11 @@ The platform combines desktop automation, browser automation, a visual workflow 
 
 ## Technology Stack
 
-- C# / .NET / WPF
-- React / TypeScript
-- React Flow (XYFlow)
-- WebView2
+- C# / .NET 10 / WPF
+- List-based workflow editor with draggable steps
+- FlaUI desktop automation
 - Playwright .NET
-- FlaUI
+- CommunityToolkit.Mvvm
 
 ## Project Vision
 

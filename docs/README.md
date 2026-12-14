@@ -1,6 +1,6 @@
 # Tài liệu AutoMake
 
-Chào mừng bạn đến với hệ thống tài liệu của **AutoMake** – RPA Studio được xây dựng trên .NET 10 + WPF.
+Chào mừng bạn đến với hệ thống tài liệu của **AutoMake** – AutoMake được xây dựng trên .NET 10 + WPF.
 
 ## Hướng dẫn sử dụng (`manual/`)
 

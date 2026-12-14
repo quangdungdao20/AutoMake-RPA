@@ -1,0 +1,131 @@
+<UserControl x:Class="AutoMake.App.Views.JobQueueView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:md="http://materialdesigninxaml.net/winfx/xaml/themes" xmlns:conv="clr-namespace:AutoMake.App.Converters" Background="{DynamicResource WindowBackgroundBrush}" xmlns:views="clr-namespace:AutoMake.App.Views">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <conv:JobStatusToColorConverter x:Key="StatusToColor" />
+      <conv:OverdueToColorConverter x:Key="OverdueToColor" />
+      <Style x:Key="ColHeaderStyle" TargetType="{x:Type DataGridColumnHeader}">
+        <Setter Property="Background" Value="{DynamicResource PanelBrush}" />
+        <Setter Property="Foreground" Value="#E2E8F0" />
+        <Setter Property="FontSize" Value="11" />
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="Padding" Value="12,0" />
+      </Style>
+      <Style x:Key="SectionLabelStyle" TargetType="{x:Type TextBlock}">
+        <Setter Property="Foreground" Value="#CBD5E1" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="Margin" Value="0,12,0,6" />
+      </Style>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Margin="16">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="2*" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+    </Grid.RowDefinitions>
+    <StackPanel Grid.Row="0" Margin="0,0,0,16">
+      <TextBlock Text="Job Queue Monitor" Foreground="{DynamicResource PrimaryTextBrush}" FontSize="20" FontWeight="Bold" />
+      <TextBlock Text="Monitor and manage running automation jobs" Foreground="{DynamicResource MutedTextBrush}" Margin="0,4,0,0" />
+    </StackPanel>
+    <Grid Row="1" Margin="0,0,0,16">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="Auto" />
+      </Grid.ColumnDefinitions>
+      <Border Grid.Column="0" Background="{DynamicResource SurfaceBrush}" CornerRadius="8" Padding="16" Margin="0,0,8,0">
+        <StackPanel>
+          <TextBlock Text="Active Jobs" Foreground="{DynamicResource MutedTextBrush}" FontSize="11" />
+          <TextBlock Foreground="#2196F3" FontSize="28" FontWeight="Bold" Text="{Binding ActiveCount}" />
+        </StackPanel>
+      </Border>
+      <Border Grid.Column="1" Background="{DynamicResource SurfaceBrush}" CornerRadius="8" Padding="16" Margin="0,0,8,0">
+        <StackPanel>
+          <TextBlock Text="Pending" Foreground="{DynamicResource MutedTextBrush}" FontSize="11" />
+          <TextBlock Foreground="#FFC107" FontSize="28" FontWeight="Bold" Text="{Binding PendingCount}" />
+        </StackPanel>
+      </Border>
+      <Border Grid.Column="2" Background="{DynamicResource SurfaceBrush}" CornerRadius="8" Padding="16" Margin="0,0,8,0">
+        <StackPanel>
+          <TextBlock Text="Execution Mode" Foreground="{DynamicResource MutedTextBrush}" FontSize="11" />
+          <TextBlock Text="Sequential (1 Job)" Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,6,0,0" FontSize="16" FontWeight="Bold" />
+        </StackPanel>
+      </Border>
+      <Button Grid.Column="3" Style="{StaticResource MaterialDesignOutlinedButton}" Foreground="#F44336" BorderBrush="#F44336" VerticalAlignment="Center" Padding="12,6" Command="{Binding CancelAllCommand}">
+        <StackPanel Orientation="Horizontal">
+          <md:PackIcon Kind="StopCircleOutline" Margin="0,0,4,0" />
+          <TextBlock Text="Cancel All" />
+        </StackPanel>
+      </Button>
+    </Grid>
+    <TextBlock Grid.Row="2" Text="ACTIVE JOBS" Style="{StaticResource SectionLabelStyle}" />
+    <DataGrid Grid.Row="3" AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="True" Background="{DynamicResource SurfaceBrush}" Foreground="{DynamicResource PrimaryTextBrush}" BorderBrush="{DynamicResource PanelBrush}" BorderThickness="1" RowBackground="{DynamicResource SurfaceBrush}" AlternatingRowBackground="{DynamicResource SurfaceAltBrush}" GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="#334155" HeadersVisibility="Column" ColumnHeaderHeight="36" ColumnHeaderStyle="{StaticResource ColHeaderStyle}" ItemsSource="{Binding ActiveJobs}">
+      <DataGrid.Columns>
+        <DataGridTextColumn Header="JOB ID" Width="220" Binding="{Binding JobId}" />
+        <DataGridTextColumn Header="WORKFLOW" Width="*" Binding="{Binding WorkflowName}" />
+        <DataGridTemplateColumn Header="STATUS" Width="100">
+          <DataGridTemplateColumn.CellTemplate>
+            <DataTemplate>
+              <Border CornerRadius="3" Padding="6,2" HorizontalAlignment="Left" Margin="8,2" Background="{Binding Status, Converter={StaticResource StatusToColor}}">
+                <TextBlock Foreground="{DynamicResource PrimaryTextBrush}" FontSize="10" Text="{Binding Status}" />
+              </Border>
+            </DataTemplate>
+          </DataGridTemplateColumn.CellTemplate>
+        </DataGridTemplateColumn>
+        <DataGridTextColumn Header="START TIME" Width="90" Binding="{Binding StartTime, StringFormat=HH:mm:ss}" />
+        <DataGridTemplateColumn Header="ACTION" Width="80">
+          <DataGridTemplateColumn.CellTemplate>
+            <DataTemplate>
+              <Button Style="{StaticResource MaterialDesignFlatButton}" Padding="4" ToolTip="Cancel" Command="{Binding DataContext.CancelJobCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}" CommandParameter="{Binding JobId}">
+                <md:PackIcon Kind="StopCircleOutline" Foreground="#F44336" />
+              </Button>
+            </DataTemplate>
+          </DataGridTemplateColumn.CellTemplate>
+        </DataGridTemplateColumn>
+      </DataGrid.Columns>
+    </DataGrid>
+    <TextBlock Grid.Row="4" Text="PENDING JOBS" Style="{StaticResource SectionLabelStyle}" />
+    <DataGrid Grid.Row="5" AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="True" Background="{DynamicResource SurfaceBrush}" Foreground="{DynamicResource PrimaryTextBrush}" BorderBrush="{DynamicResource PanelBrush}" BorderThickness="1" RowBackground="{DynamicResource SurfaceBrush}" AlternatingRowBackground="{DynamicResource SurfaceAltBrush}" GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="#334155" HeadersVisibility="Column" ColumnHeaderHeight="36" ColumnHeaderStyle="{StaticResource ColHeaderStyle}" ItemsSource="{Binding PendingJobs}">
+      <DataGrid.Columns>
+        <DataGridTextColumn Header="JOB ID" Width="220" Binding="{Binding JobId}" />
+        <DataGridTextColumn Header="WORKFLOW" Width="*" Binding="{Binding WorkflowName}" />
+        <DataGridTextColumn Header="TRIGGER" Width="90" Binding="{Binding TriggerSource}" />
+        <DataGridTextColumn Header="SCHEDULED" Width="90" Binding="{Binding ScheduledTime, StringFormat=HH:mm:ss}" />
+        <DataGridTemplateColumn Header="STATUS" Width="100">
+          <DataGridTemplateColumn.CellTemplate>
+            <DataTemplate>
+              <Border CornerRadius="3" Padding="6,2" HorizontalAlignment="Left" Margin="8,2" Background="{Binding IsOverdue, Converter={StaticResource OverdueToColor}}">
+                <TextBlock Foreground="{DynamicResource PrimaryTextBrush}" FontSize="10">
+                  <FrameworkElement.Style>
+                    <Style TargetType="{x:Type TextBlock}">
+                      <Setter Property="Text" Value="Waiting" />
+                      <Style.Triggers>
+                        <DataTrigger Value="True" Binding="{Binding IsOverdue}">
+                          <Setter Property="Text" Value="Overdue" />
+                        </DataTrigger>
+                      </Style.Triggers>
+                    </Style>
+                  </FrameworkElement.Style>
+                </TextBlock>
+              </Border>
+            </DataTemplate>
+          </DataGridTemplateColumn.CellTemplate>
+        </DataGridTemplateColumn>
+        <DataGridTemplateColumn Header="ACTION" Width="80">
+          <DataGridTemplateColumn.CellTemplate>
+            <DataTemplate>
+              <Button Style="{StaticResource MaterialDesignFlatButton}" Padding="4" ToolTip="Cancel" Command="{Binding DataContext.CancelPendingJobCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}" CommandParameter="{Binding JobId}">
+                <md:PackIcon Kind="StopCircleOutline" Foreground="#F44336" />
+              </Button>
+            </DataTemplate>
+          </DataGridTemplateColumn.CellTemplate>
+        </DataGridTemplateColumn>
+      </DataGrid.Columns>
+    </DataGrid>
+  </Grid>
+</UserControl>

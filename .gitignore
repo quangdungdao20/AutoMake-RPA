@@ -1,6 +1,6 @@
 # =============================================================================
 # AutoMake - .gitignore
-# Dự án RPA Studio trên .NET 10 + WPF
+# Dự án AutoMake trên .NET 10 + WPF
 # =============================================================================
 
 # --- Visual Studio / .NET ---
@@ -20,7 +20,7 @@ x64/
 x86/
 [Aa][Rr][Mm]/
 [Aa][Rr][Mm]64/
-
+.codegraph
 # .NET Core / .NET 5+ project files
 project.lock.json
 project.fragment.lock.json

@@ -1,23 +1,34 @@
 # Workflow Designer
 
-Workflow Designer là công cụ trực quan để thiết kế các quy trình tự động hóa trong AutoMake.
+Workflow Designer là trình thiết kế workflow WPF dạng danh sách. Mỗi bước được hiển thị thành một thẻ, có thể kéo thả để sắp xếp và chỉnh sửa trong bảng Properties.
 
-## Các thành phần chính
+## Các vùng làm việc
 
-- **Toolbox**: Danh sách các node có sẵn.
-- **Canvas**: Bề mặt thiết kế để kéo thả và sắp xếp node.
-- **Connections**: Đường nối giữa các node thể hiện luồng điều khiển.
-- **Properties panel**: Cửa sổ chỉnh sửa thuộc tính của node được chọn.
+- **Toolbox**: Chọn hành động hoặc nhóm logic để thêm vào workflow.
+- **Tabs**: Mỗi tab là một workflow riêng. Dùng nút `+` để tạo workflow mới; chọn tab để chuyển workflow đang chỉnh sửa.
+- **Danh sách bước**: Sắp xếp các bước bằng cách kéo thả.
+- **Properties**: Bảng luôn hiển thị ở cạnh phải để chỉnh sửa node đang chọn.
 
-## Cách thao tác
+Mở workflow sẽ tạo tab riêng; nếu workflow đó đã mở, ứng dụng chuyển đến tab hiện có. Dấu `*` trên tên tab cho biết có thay đổi chưa lưu. Đóng tab đang có thay đổi sẽ hỏi bạn lưu, bỏ thay đổi hoặc hủy thao tác.
+
+## Luồng điều khiển
+
+Workflow được thực thi theo thứ tự danh sách bước. Các node điều khiển như `If`, `Loop` và `Switch` vẫn dùng marker cấu trúc để xác định nhánh và vòng lặp; không còn thao tác nối node thủ công.
+
+`If` mở nhánh điều kiện; `Else` phân tách nhánh sai; `EndIf` kết thúc cấu trúc. `Loop` và `EndLoop` tạo vòng lặp. `Switch` phân nhánh đến các marker `Case`/`Default`; `EndSwitch` kết thúc khối. Nhãn và màu đường phân biệt các nhánh.
+
+## Thao tác thường dùng
 
 | Thao tác | Mô tả |
-|----------|-------|
-| Kéo thả node | Từ Toolbox vào Canvas |
-| Kết nối node | Kéo từ cổng xuất đến cổng nhập |
-| Xóa node | Nhấn phím Delete trên node đã chọn |
-| Di chuyển node | Kéo node đến vị trí mới trên Canvas |
+|---|---|
+| Thêm bước | Kéo một mục từ Toolbox vào danh sách workflow |
+| Chọn node | Nhấp node; dùng chọn nhiều node cho thao tác hàng loạt |
+| Di chuyển bước | Kéo thẻ bước đến vị trí mới |
+| Sắp xếp bước | Kéo thẻ bước đến vị trí mới |
+| Xóa node | Chọn node và nhấn `Delete` |
+| Hoàn tác / làm lại | `Ctrl+Z` để hoàn tác, `Ctrl+Shift+Z` hoặc `Ctrl+Y` để làm lại |
+| Lưu | Nhấn `Ctrl+S` |
 
-## Lưu workflow
+Undo/Redo lưu tối đa 100 trạng thái gần nhất của workflow. Khi đang nhập trong ô văn bản, `Ctrl+Z` vẫn hoàn tác nội dung văn bản thay vì thay đổi workflow.
 
-Workflow được lưu dưới định dạng JSON/XML trong thư mục dự án.
+Workflow được lưu dưới dạng JSON. Các trường tọa độ cũ vẫn được giữ khi đọc/ghi để tương thích với workflow đã tạo trước đây, nhưng không còn được dùng trong giao diện.

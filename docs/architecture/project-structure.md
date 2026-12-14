@@ -3,6 +3,7 @@
 ## Solution
 
 ```
+AutoMake.sln
 AutoMake.slnx
 ```
 
@@ -10,14 +11,11 @@ AutoMake.slnx
 
 | Project | Loại | Framework | Mô tả |
 |---------|------|-----------|-------|
-| AutoMake.App | WPF Application | net10.0-windows | Giao diện chính |
-| AutoMake.Core | Class Library | net10.0 | Mô hình và interface |
-| AutoMake.Desktop | Class Library | net10.0 | Desktop automation |
-| AutoMake.Browser | Class Library | net10.0 | Browser automation |
-| AutoMake.Workflow | Class Library | net10.0 | Workflow engine |
-| AutoMake.Infrastructure | Class Library | net10.0 | Cơ sở hạ tầng |
-| AutoMake.Scripting | Class Library | net10.0 | Scripting runtime |
-| RPAStudio.Tests | xUnit Test | net10.0 | Unit tests |
+| AutoMake.App | WPF Application | net10.0-windows | Giao diện chính, Views và ViewModels |
+| AutoMake.Abstractions | Class Library | net10.0-windows | Model, enum và interface dùng chung |
+| AutoMake.Core | Class Library | net10.0-windows | Workflow engine, jobs, project và xử lý step |
+| AutoMake.Automation | Class Library | net10.0-windows | FlaUI, Playwright .NET, nhận diện UI và giao tiếp thiết bị |
+| AutoMake.Triggers | Class Library | net10.0-windows | Theo dõi và kích hoạt workflow |
 
 ## Thư mục trong mỗi project
 

@@ -1,0 +1,61 @@
+<Window x:Class="AutoMake.App.Views.LicenseWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:md="http://materialdesigninxaml.net/winfx/xaml/themes" Title="Kích hoạt bản quyền" Width="560" SizeToContent="Height" WindowStyle="None" Background="{DynamicResource WindowBackgroundBrush}" WindowStartupLocation="CenterScreen" ResizeMode="NoResize" xmlns:views="clr-namespace:AutoMake.App.Views;assembly=AutoMake.App">
+  <WindowChrome.WindowChrome>
+    <WindowChrome CaptionHeight="0" ResizeBorderThickness="0" UseAeroCaptionButtons="False" />
+  </WindowChrome.WindowChrome>
+  <Border Background="{DynamicResource WindowBackgroundBrush}" BorderBrush="{DynamicResource PanelBrush}" BorderThickness="1">
+    <Grid>
+      <Grid.RowDefinitions>
+        <RowDefinition Height="48" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="56" />
+      </Grid.RowDefinitions>
+      <Border Grid.Row="0" Background="{DynamicResource SurfaceBrush}" CornerRadius="10,10,0,0" MouseLeftButtonDown="TitleBar_Drag">
+        <Grid Margin="16,0">
+          <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+            <md:PackIcon Kind="ShieldKey" Width="18" Height="18" Foreground="#5C6BC0" Margin="0,0,8,0" />
+            <TextBlock Name="TitleText" Foreground="{DynamicResource PrimaryTextBrush}" FontSize="13" FontWeight="Medium" />
+          </StackPanel>
+          <Button Name="CloseBtn" HorizontalAlignment="Right" Style="{StaticResource MaterialDesignFlatButton}" Width="32" Height="32" Padding="0" Click="Cancel_Click">
+            <md:PackIcon Kind="Close" Foreground="{DynamicResource MutedTextBrush}" />
+          </Button>
+        </Grid>
+      </Border>
+      <StackPanel Grid.Row="1" Margin="20,16,20,16">
+        <TextBlock Name="IntroText" Foreground="{DynamicResource SecondaryTextBrush}" FontSize="12.5" TextWrapping="Wrap" Margin="0,0,0,16" />
+        <TextBlock Name="MachineIdLabel" Foreground="{DynamicResource MutedTextBrush}" FontSize="11" FontWeight="Bold" Margin="0,0,0,5" />
+        <Border Background="{DynamicResource SurfaceAltBrush}" BorderBrush="{DynamicResource PanelBrush}" BorderThickness="1" CornerRadius="6" Padding="2" Margin="0,0,0,4">
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBox Name="MachineIdBox" Grid.Column="0" IsReadOnly="True" Background="Transparent" BorderThickness="0" Foreground="#4FC3F7" FontFamily="Consolas" FontSize="12.5" FontWeight="Bold" TextWrapping="Wrap" MaxHeight="60" VerticalScrollBarVisibility="Auto" VerticalAlignment="Center" Padding="8,4" IsInactiveSelectionHighlightEnabled="True" />
+            <Button Name="CopyBtn" Grid.Column="1" Style="{StaticResource MaterialDesignFlatButton}" Padding="8,0" Margin="0,0,2,0" ToolTip="Copy" Click="Copy_Click">
+              <md:PackIcon Kind="ContentCopy" Foreground="{DynamicResource MutedTextBrush}" Width="18" Height="18" />
+            </Button>
+          </Grid>
+        </Border>
+        <Border Background="{DynamicResource SurfaceAltBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="4" Padding="8,5" Margin="0,2,0,6">
+          <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+            <TextBlock Text="💻 " FontSize="11" VerticalAlignment="Center" />
+            <TextBlock Name="PcNameText" Foreground="#E2E8F0" FontSize="11" FontWeight="SemiBold" Margin="0,0,12,0" VerticalAlignment="Center" />
+            <TextBlock Text="🌐 " FontSize="11" VerticalAlignment="Center" />
+            <TextBlock Name="IpAddressText" Foreground="#38BDF8" FontSize="11" FontWeight="SemiBold" Margin="0,0,12,0" VerticalAlignment="Center" />
+            <TextBlock Text="🔌 " FontSize="11" VerticalAlignment="Center" />
+            <TextBlock Name="MacAddressText" Foreground="#A7F3D0" FontSize="11" FontFamily="Consolas" VerticalAlignment="Center" />
+          </StackPanel>
+        </Border>
+        <TextBlock Name="MachineIdHint" Foreground="{DynamicResource MutedTextBrush}" FontSize="11" TextWrapping="Wrap" Margin="2,0,0,16" />
+        <TextBlock Name="KeyLabel" Foreground="{DynamicResource MutedTextBrush}" FontSize="11" FontWeight="Bold" Margin="0,0,0,5" />
+        <TextBox Name="KeyBox" Style="{StaticResource MaterialDesignOutlinedTextBox}" Foreground="{DynamicResource PrimaryTextBrush}" FontFamily="Consolas" FontSize="12.5" TextWrapping="Wrap" AcceptsReturn="True" MinLines="2" MaxLines="3" VerticalScrollBarVisibility="Auto" md:HintAssist.Hint="RPA1-..." Margin="0,0,0,6" />
+        <TextBlock Name="ErrorText" Foreground="#EF5350" FontSize="12" TextWrapping="Wrap" Visibility="Collapsed" Margin="2,2,0,0" />
+      </StackPanel>
+      <Border Grid.Row="2" Background="{DynamicResource SurfaceBrush}" CornerRadius="0,0,10,10" Padding="16,8">
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+          <Button Name="ExitBtn" Style="{StaticResource MaterialDesignOutlinedButton}" Foreground="{DynamicResource MutedTextBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" Padding="16,6" Margin="0,0,8,0" Click="Cancel_Click" />
+          <Button Name="ActivateBtn" Style="{StaticResource MaterialDesignRaisedButton}" Background="#3F51B5" Foreground="{DynamicResource PrimaryTextBrush}" Padding="20,6" Click="Activate_Click" />
+        </StackPanel>
+      </Border>
+    </Grid>
+  </Border>
+</Window>

@@ -2,7 +2,7 @@ import { defineConfig } from 'vitepress'
 
 export default defineConfig({
   title: 'AutoMake Documentation',
-  description: 'Tài liệu hướng dẫn sử dụng AutoMake – RPA Studio trên .NET 10 + WPF',
+  description: 'Tài liệu hướng dẫn sử dụng AutoMake – AutoMake trên .NET 10 + WPF',
 
   themeConfig: {
     nav: [

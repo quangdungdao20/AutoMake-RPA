@@ -1,21 +1,23 @@
 # Tổng quan kiến trúc
 
-AutoMake được thiết kế theo nguyên tắc tách biệt rõ ràng giữa giao diện, logic nghiệp vụ và công nghệ thực thi.
+Solution hiện tại tách giao diện WPF, hợp đồng dùng chung, engine nghiệp vụ, hoạt động tự động hóa và trigger thành các project riêng.
 
-## Các lớp chính
+Các project desktop target .NET 10 cho Windows. Giao diện workflow dùng trình soạn thảo danh sách native WPF; FlaUI xử lý UI Automation của ứng dụng Windows và Playwright .NET xử lý trình duyệt.
+
+## Các project chính
 
 | Lớp | Project | Mô tả |
 |-----|---------|-------|
-| Presentation | AutoMake.App | Giao diện WPF, điểm khởi chạy |
-| Core | AutoMake.Core | Mô hình, interface dùng chung |
-| Desktop | AutoMake.Desktop | Tự động hóa ứng dụng desktop |
-| Browser | AutoMake.Browser | Tự động hóa trình duyệt web |
-| Workflow | AutoMake.Workflow | Engine thiết kế và thực thi workflow |
-| Infrastructure | AutoMake.Infrastructure | Lưu trữ, logging, cấu hình, DI |
-| Scripting | AutoMake.Scripting | Runtime script và bảo mật |
+| Presentation | AutoMake.App | Ứng dụng WPF, Views, ViewModels, dịch vụ giao diện và tài nguyên theme |
+| Contracts | AutoMake.Abstractions | Model, enum và interface dùng chung giữa các project |
+| Engine | AutoMake.Core | Workflow engine, xử lý step, project, job, biến và thông báo |
+| Automation | AutoMake.Automation | Thực thi desktop/web, nhận diện UI, mạng và giao tiếp thiết bị |
+| Triggers | AutoMake.Triggers | Theo dõi thư mục và kích hoạt workflow |
+
+Workflow được render trực tiếp bằng các control WPF trong `AutoMake.App`; không còn canvas Nodify, React hoặc WebView2 cho workflow editor.
 
 ## Nguyên tắc thiết kế
 
-- **Không phụ thuộc lẫn nhau**: Các project chỉ tham chiếu theo ma trận quy định.
-- **Dễ bảo trì**: Thay đổi công nghệ thực thi (ví dụ: FlaUI, Playwright) không ảnh hưởng đến Core và Workflow.
-- **Mở rộng**: Dễ dàng thêm module mới thông qua Dependency Injection.
+- **Hợp đồng dùng chung**: Các thành phần trao đổi qua model và interface trong `AutoMake.Abstractions`.
+- **Tách lớp**: Giao diện gọi engine và automation thông qua các project reference.
+- **Mở rộng**: Có thể bổ sung executor và trigger mà không đưa logic giao diện vào engine.
